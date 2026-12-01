@@ -13,5 +13,10 @@
     "id": "GHSA-wq5f-xc86-pv6w",
     "reason": "Same as GHSA-f88m-g3jw-g9cj (sharp, Node-only, not shipped to the browser).",
     "until": "2027-01-31"
+  },
+  {
+    "id": "GHSA-25mm-r35j-6hgm",
+    "reason": "node-tar 7.5.22 (a DoS: synchronous extraction can hang after a failing entry). Its only dependent is onnxruntime-node, a Node-only dependency of @huggingface/transformers, and the only code that uses tar is that package's install script, which unpacks a CUDA build we do not use and which CI skips (ONNXRUNTIME_NODE_INSTALL_CUDA=skip). tar is never in the browser bundle and never handles untrusted input. The fix is tar 8.0.0, a major version pinned behind transformers 3.8.0 (which pins onnxruntime-node 1.21.0); revisit when upgrading transformers.",
+    "until": "2027-01-31"
   }
 ]
