@@ -15,7 +15,8 @@ See [whiteboard-interviewer-prd.md](whiteboard-interviewer-prd.md) for the full 
 | `frontend/` | React 19 + Vite + TypeScript, React Flow | Whiteboard, on-device speech-to-text (Whisper tiny.en in a Web Worker; **English only**) + browser TTS, transcript & chat UI |
 | `backend/`  | Spring Boot 4 (Java 21), Maven     | WebSocket session mgr, REST lifecycle API, Postgres persistence / event log, bridge to the agent |
 | `agent/`    | Python 3.11, FastAPI, LangGraph    | The interview state graph and every LLM call (Interview / Council / Review / Summary / Debrief nodes) |
-| `docker-compose.yml` | Postgres 16 (+ pgAdmin)   | Local infra only |
+| `docker-compose.yml` | Postgres 16 (+ pgAdmin, Grafana) | Local infra only |
+| `monitoring/` | Grafana (provisioned)            | Product dashboard: activation, session completion, 7-day return — see [monitoring/README.md](monitoring/README.md) |
 
 ```
 frontend  ──WebSocket + REST──▶  backend  ──HTTP──▶  agent (LangGraph)
@@ -62,6 +63,12 @@ cd frontend && npm run dev
 ```
 
 Open http://localhost:5173, pick a prompt, allow microphone access, and start talking.
+
+Optional product dashboard (after the backend has started once, so its migration has created the read-only role):
+
+```bash
+docker compose --profile monitoring up -d grafana   # http://localhost:3000, admin / admin locally
+```
 
 ## Tests
 
