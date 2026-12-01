@@ -32,13 +32,21 @@ datasource survive `docker compose down -v`:
 | Metric | Definition |
 |---|---|
 | **Activation** | % of users who signed up in the selected range and have started at least one interview. |
-| **Session completion** | % of interviews started in the range that the candidate **ended**. Ending produces the debrief; if the model fails, the interview still ends. Interviews left open count against it. |
+| **Completion** | % of interviews started in the range that the candidate **completed by ending the session**. Ending produces the debrief; if the model fails, the interview still ends. Interviews left open count against it. |
 | **7-day return** | Of users who signed up in the range **at least 7 days ago**, the % who started another interview between 24 hours and 7 days after signing up. |
-| Funnel | Per user: signed up → started an interview → submitted a diagram → ended an interview. |
+| Funnel | Per user: signed up → started an interview → submitted a diagram → completed an interview. |
 
-The counts (signups, interviews started/completed, 7-day cohort size) sit next to the rates on purpose: a rate over a
+The counts (signups, interviews started/completed, 7-day cohort) sit next to the rates on purpose: a rate over a
 handful of users is an anecdote. Accounts deleted via *Your data* disappear from every metric, and nothing is
 estimated or back-filled.
+
+## How it looks
+
+Numbers and bars are neutral. The app's own amber (`#f0b983`) marks **completed** interviews and nothing else: the
+completion rate, the completed count, the completed line in *Daily activity* and the last bar of the funnel. The
+colours are tuned for Grafana's dark theme (the default); amber on a white light theme has low contrast.
+Grafana's own interface (sidebar, header, fonts) is stock and not restyled. Only the panels in
+`ossature-product.json` are styled.
 
 ## Privacy: what the dashboard can see
 
