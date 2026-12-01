@@ -9,6 +9,13 @@ on:
 permissions:
   contents: read
 
+env:
+  # `npm ci` in frontend/ was failing on every Linux runner. onnxruntime-node (a dependency of
+  # @huggingface/transformers) downloads a CUDA build from a GitHub release during its install script on
+  # Linux x64, and that asset (onnxruntime-linux-x64-gpu-1.21.0.tgz) now returns 404, which fails the install.
+  # This app runs the model in the browser (onnxruntime-web); the Node binding's CUDA files are never used.
+  ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+
 jobs:
   backend-and-agent:
     runs-on: ubuntu-latest
