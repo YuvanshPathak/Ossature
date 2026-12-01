@@ -22,7 +22,7 @@ services:
       retries: 10
 
   pgadmin:
-    image: dpage/pgadmin4:9.18.0   # dev tool only (profile "tools"); pinned instead of :latest
+    image: dpage/pgadmin4:9.19.0   # dev tool only (profile "tools"); pinned instead of :latest
     container_name: ossature-pgadmin
     restart: unless-stopped
     profiles: ["tools"]
