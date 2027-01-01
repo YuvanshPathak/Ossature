@@ -39,7 +39,7 @@ services:
   # Reads Postgres through the read-only ossature_analytics role created by backend migration V12,
   # so start the backend once first. See monitoring/README.md.
   grafana:
-    image: grafana/grafana:12.3.0   # pinned; bump deliberately, Dependabot watches this file
+    image: grafana/grafana:13.4.1   # pinned; bump deliberately, Dependabot watches this file
     container_name: ossature-grafana
     restart: unless-stopped
     profiles: ["monitoring"]
